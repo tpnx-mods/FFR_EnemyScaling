@@ -176,12 +176,35 @@ local function scaled(v, l0, l, curve)
     return math.max(1, math.min(2147483647, v * curve[l] / curve[l0]))
 end
 
--- targets nil: every row back to the game's values
+-- Another mod may rewrite stats in the same rows (TrueChallenge does, about once a minute). A value that is no
+-- longer the one written here becomes the new base, so the scaling comes on top of it. The same happens when the
+-- game reloads the table and the vanilla values are back.
+local seen = {}              -- "table|row|field" -> { base, wrote }
+local foreign = 0
+
+local function entry(key, row, field)
+    local e, now = seen[key], row[field]
+    if not e then
+        e = { base = now }
+        seen[key] = e
+    elseif now ~= e.wrote then
+        e.base, foreign = now, foreign + 1
+    end
+    return e
+end
+
+local function put(e, row, field, value)
+    kit.tables.set(row, field, value)
+    e.wrote = row[field]
+end
+
+-- targets nil: every row back to the game's values (with other mods' changes)
 local function apply(targets, force)
     local state = targets and table.concat({ targets.normal, targets.boss, tostring(cfg.Normal), tostring(cfg.Bosses), tostring(cfg.Rewards) }, "|") or "vanilla"
     if force then patch:invalidate() end
     local raised, normal, boss, example = 0, 0, 0, nil
-    local ran = patch:apply(STRUCT, state, function(row, orig)
+    foreign = 0
+    local ran = patch:apply(STRUCT, state, function(row, orig, rowName, t)
         local cat = orig("Category")
         if cat ~= ENEMY and cat ~= BOSS then return end
         local id, l0 = orig("ID"), orig("Level")
@@ -193,19 +216,27 @@ local function apply(targets, force)
         end
         local curve = CURVES[isBoss and "boss" or "normal"]
         kit.tables.set(row, "Level", l)
-        for _, f in ipairs(STATS) do kit.tables.set(row, f, scaled(orig(f), l0, l, curve[f])) end
+        local prefix = t.path .. "|" .. tostring(rowName) .. "|"
+        local baseHp
+        for _, f in ipairs(STATS) do
+            local e = entry(prefix .. f, row, f)
+            if f == "MaxHitPoint" then baseHp = e.base end
+            put(e, row, f, scaled(e.base, l0, l, curve[f]))
+        end
         for _, f in ipairs(REWARDS) do
-            kit.tables.set(row, f, cfg.Rewards and scaled(orig(f), l0, l, curve[f]) or orig(f))
+            local e = entry(prefix .. f, row, f)
+            put(e, row, f, cfg.Rewards and scaled(e.base, l0, l, curve[f]) or e.base)
         end
         if l ~= l0 then
             raised = raised + 1
             if isBoss then boss = boss + 1 else normal = normal + 1 end
-            if not example or orig("MaxHitPoint") > example[2] then
-                example = { id, orig("MaxHitPoint"), l0, l, row.MaxHitPoint }
+            if not example or baseHp > example[2] then
+                example = { id, baseHp, l0, l, row.MaxHitPoint }
             end
         end
     end)
     if ran then
+        if foreign > 0 then mod:log("%d value(s) changed outside this plugin, scaling on top of them", foreign) end
         if targets then
             mod:log("target Lv %d normal, %d bosses: %d enemies raised (%d normal, %d bosses)%s", targets.normal, targets.boss, raised, normal, boss,
                 example and string.format(", e.g. unit %d Lv %d -> %d, HP %d -> %d", example[1], example[3], example[4], example[2], example[5]) or "")
@@ -260,6 +291,10 @@ local function encounterBegins()
     if excluded and active then
         paused = true
         apply(nil)
+    elseif active and groups and (cfg.Normal or cfg.Bosses) then
+        -- the battle copies its rows after this: pick up what another mod wrote since the last pass
+        local levels = partyLevels()
+        if levels then apply(targetLevels(levels), true) end
     end
 end
 
