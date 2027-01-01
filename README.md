@@ -1,8 +1,8 @@
 # FFR_EnemyScaling
 
-![FFR_EnemyScaling](https://raw.githubusercontent.com/tpnx/FFR_EnemyScaling/main/docs/banner.jpg)
+![FFR_EnemyScaling](https://raw.githubusercontent.com/tpnx-mods/FFR_EnemyScaling/main/docs/banner.jpg)
 
-**[Download on Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/383)** · [GitHub releases](https://github.com/tpnx/FFR_EnemyScaling/releases/latest) · [More mods by tpnx](https://www.nexusmods.com/profile/tpnx)
+**[Download on Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/383)** · [GitHub releases](https://github.com/tpnx-mods/FFR_EnemyScaling/releases/latest) · [More mods by tpnx](https://www.nexusmods.com/profile/tpnx)
 
 Enemy level scaling for **FINAL FANTASY RESONANCE**, as a [MogHub](https://github.com/jesus-seijas-sp/ffr-moghub) plugin.
 
@@ -42,12 +42,12 @@ Install UE4SS and MogHub first, as their own instructions describe.
 
 ### With Vortex
 
-1. Download the mod from [Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/383) or `FFR_EnemyScaling-<version>.zip` from the [latest release](https://github.com/tpnx/FFR_EnemyScaling/releases/latest).
+1. Download the mod from [Nexus Mods](https://www.nexusmods.com/finalfantasyresonance/mods/383) or `FFR_EnemyScaling-<version>.zip` from the [latest release](https://github.com/tpnx-mods/FFR_EnemyScaling/releases/latest).
 2. Install it in Vortex and deploy.
 
 ### Manual
 
-1. Download `FFR_EnemyScaling-<version>.zip` from the [latest release](https://github.com/tpnx/FFR_EnemyScaling/releases/latest).
+1. Download `FFR_EnemyScaling-<version>.zip` from the [latest release](https://github.com/tpnx-mods/FFR_EnemyScaling/releases/latest).
 2. Extract it into your `FINAL FANTASY RESONANCE` game folder (the zip already contains the path `FFRS\Binaries\Win64\ue4ss\Mods\`).
 
 Start the game. The plugin appears under **Mods** in the main menu.
@@ -63,7 +63,7 @@ To uninstall, remove the mod in Vortex or delete the folder. Nothing is written 
 
 ## Known limitations
 
-- **Colosseum not tested yet.** Leaving the Colosseum fights alone is built in, but it has not been checked in the game yet ([#1](https://github.com/tpnx/FFR_EnemyScaling/issues/1), [#2](https://github.com/tpnx/FFR_EnemyScaling/issues/2), [#3](https://github.com/tpnx/FFR_EnemyScaling/issues/3)). Some Colosseum fights may still be scaled until then.
+- **Colosseum not tested yet.** Leaving the Colosseum fights alone is built in, but it has not been checked in the game yet ([#1](https://github.com/tpnx-mods/FFR_EnemyScaling/issues/1), [#2](https://github.com/tpnx-mods/FFR_EnemyScaling/issues/2), [#3](https://github.com/tpnx-mods/FFR_EnemyScaling/issues/3)). Some Colosseum fights may still be scaled until then.
 - Enemy levels only change on the map. If your party levels up during a battle, the enemies of the next battle get the new level.
 
 ## Credits
