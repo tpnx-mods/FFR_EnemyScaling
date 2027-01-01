@@ -36,6 +36,8 @@ Menu and messages are translated into English, German, French, Spanish, Japanese
 
 Do not use it together with another mod that changes enemy levels (such as Dynamic Boss Level Scaling). Both would rewrite the same rows.
 
+Mods that change enemy stats, such as TrueChallenge, can be used together with it: their values are scaled on top. Restart the game after changing their stat settings.
+
 ## Installation
 
 Install UE4SS and MogHub first, as their own instructions describe.
