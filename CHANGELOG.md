@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/tpnx-mods/FFR_EnemyScaling/compare/v1.1.0...v1.1.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* keep the stat changes of other mods and scale on top of them ([#22](https://github.com/tpnx-mods/FFR_EnemyScaling/issues/22)) ([165c3f7](https://github.com/tpnx-mods/FFR_EnemyScaling/commit/165c3f7862213ad7cfdfd4aca79e5cb49efcdc6c))
+
 ## [1.1.0](https://github.com/tpnx/FFR_EnemyScaling/compare/v1.0.3...v1.1.0) (2026-12-13)
 
 
